@@ -1,0 +1,21 @@
+name: Diagram Maker checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          node --check main.js
+          for test in tests/*.cjs; do node "$test" || exit 1; done
+          node --test axis-controls.test.cjs
+          node -e 'const m=require("./manifest.json"); if(m.id!=="diagram-maker"||!m.version)process.exit(1)'
+          test -s styles.css

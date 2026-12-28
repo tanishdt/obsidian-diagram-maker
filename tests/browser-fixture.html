@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>:root{--background-primary:#fff;--background-secondary:#f4f5f8;--background-modifier-border:#d0d7e2;--text-normal:#243047;--text-muted:#65748b;--text-faint:#778297;--interactive-accent:#6256d8;--text-on-accent:#fff;--font-interface:system-ui}*{box-sizing:border-box}body{font-family:system-ui;color:var(--text-normal);margin:24px;background:#f5f6fa}button,select,input,textarea{font:inherit;font-size:12px;border:1px solid #d0d7e2;background:#fff;color:#243047;border-radius:6px;padding:5px}button{cursor:pointer}button.mod-cta{background:#6256d8;color:white}button:disabled{opacity:.45}h1{font-size:22px}#note{max-width:850px;margin:auto;background:white;padding:24px;border-radius:12px}#modal-bg{position:fixed;inset:0;background:#15254477;display:grid;place-items:center;z-index:10;padding:8px}.modal{background:white;border-radius:12px;padding:18px;overflow:auto}.modal h2{margin:0 0 12px;font-size:17px}.modal-content{width:100%}#notice{position:fixed;bottom:10px;right:10px;background:#333;color:white;padding:8px;z-index:20}.modal .dm-viewport{max-height:57vh}</style>
+<link rel="stylesheet" href="../styles.css"></head><body><div id="note"><h1>Diagram Maker • synthetic note</h1><div id="preview"></div></div><div id="notice" hidden></div>
+<script>
+let modal, data, plugin, saved=[], files=new Map(), canvasLeaves=[];
+class TFile {constructor(path){this.path=path;this.extension=path.split('.').at(-1);}}
+class Modal {constructor(app){this.app=app;this.modalEl=document.createElement('div');this.modalEl.className='modal';const title=document.createElement('h2');title.textContent='Diagram Maker';this.contentEl=document.createElement('div');this.contentEl.className='modal-content';this.modalEl.append(title,this.contentEl);this.bg=document.createElement('div');this.bg.id='modal-bg';this.bg.append(this.modalEl);modal=this;}get doc(){return document;}open(){document.body.append(this.bg);this.onOpen();}close(){this.onClose();this.bg.remove();}}
+class Notice{constructor(msg){let n=document.querySelector('#notice');n.hidden=false;n.textContent=msg;}}
+class Scope{register(){}}
+class Plugin{constructor(){this.app={vault:{getAbstractFileByPath:p=>files.has(p)?new TFile(p):null,process:async(f,cb)=>{files.set(f.path,cb(files.get(f.path)));}},workspace:{getLeavesOfType:()=>canvasLeaves}};this.commands={};}registerMarkdownCodeBlockProcessor(l,cb){this.processor=cb;this.lang=l;}addCommand(c){this.commands[c.id]=c;}}
+const module={exports:{}};const require=n=>({Plugin,Modal,Scope,Notice,TFile});
+</script><script>
+window.startFixture=()=>{
+plugin=new module.exports();plugin.onload();data=module.exports.internals.blank();files.set('Synthetic.md',module.exports.internals.block(data));plugin.renderBlock(module.exports.internals.serialize(data),document.getElementById('preview'),{sourcePath:'Synthetic.md',getSectionInfo:()=>({lineStart:0})});
+window.fixture={get modal(){return modal},get data(){return data},plugin,files,saved,internals:module.exports.internals,
+canvas(){const d=module.exports.internals.blank(),node={text:module.exports.internals.block(d),setText(t){this.text=t;}};const c={nodes:new Map([['only',node]]),requestSave(){this.saved=true}};canvasLeaves=[{view:{file:{path:'Synthetic.canvas'},canvas:c}}];files.set('Synthetic.canvas',JSON.stringify({nodes:[{id:'only',text:node.text}]}));document.getElementById('preview').innerHTML='';plugin.renderBlock(module.exports.internals.serialize(d),document.getElementById('preview'),{sourcePath:'Synthetic.canvas',getSectionInfo:()=>null});return c;}};
+};
+</script></body></html>
