@@ -59,7 +59,12 @@ The editor includes the same statistical chart generator, basic chart inserts, f
 
 Diagram data is JSON inside a fenced `diagrammaker` Markdown code block. It syncs with your notes, stays editable, and requires no account, cloud backend, or network request. Imported image data is included inside the block, so use small images to avoid large notes. Diagram Maker uses its own block language, plugin identifier and CSS namespace; existing `sketchgraph` blocks remain associated with SketchGraph.
 
-For manual installation, extract the three installable files into a folder `diagram-maker` under the vault's `.obsidian/plugins` directory, restart Obsidian (or reload plugins), and enable **Diagram Maker**. The installable files are `main.js`, `manifest.json`, and `styles.css`. Once a GitHub release exists, the repository will also be installable through BRAT.
+**Latest stable release: [1.0.0](https://github.com/tanishdt/obsidian-diagram-maker/releases/tag/1.0.0).** Requires Obsidian 1.6 or later.
+
+- **BRAT:** Install and enable [Obsidian42 – BRAT](https://github.com/TfTHacker/obsidian42-brat). Run **BRAT: Add a beta plugin for testing**, paste `https://github.com/tanishdt/obsidian-diagram-maker`, then enable **Diagram Maker** under Settings → Community plugins.
+- **Manual:** Download `main.js`, `manifest.json`, and `styles.css` from the [latest GitHub release](https://github.com/tanishdt/obsidian-diagram-maker/releases/latest). Place the three files directly in `.obsidian/plugins/diagram-maker/` inside your vault, restart Obsidian (or reload plugins), and enable **Diagram Maker**. The auto-generated source archive is not the installation package.
+
+Native Obsidian/BRAT installation remains unverified; use a disposable test vault first.
 
 The editor is designed for Obsidian 1.6+ and responsive desktop/mobile layouts. The first build was tested with real Chromium browser interaction and a synthetic Obsidian host for both note and Canvas save paths, plus unit/model/gesture regression tests. Native Obsidian and a physical mobile device have not yet been tested. Start with a disposable note/card before relying on a new plugin in an important workflow.
 
